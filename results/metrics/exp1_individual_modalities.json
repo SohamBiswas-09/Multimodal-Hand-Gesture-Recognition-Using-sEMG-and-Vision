@@ -1,0 +1,666 @@
+{
+  "semg_td_rf": {
+    "accuracy": 0.4852150537634409,
+    "macro_precision": 0.49195540194848625,
+    "macro_recall": 0.48569718767729225,
+    "macro_f1": 0.48259583825820773,
+    "weighted_f1": 0.48218705270847384,
+    "confusion_matrix": [
+      [
+        56,
+        3,
+        31,
+        55,
+        1
+      ],
+      [
+        5,
+        66,
+        27,
+        28,
+        26
+      ],
+      [
+        12,
+        39,
+        59,
+        18,
+        23
+      ],
+      [
+        39,
+        6,
+        4,
+        98,
+        1
+      ],
+      [
+        4,
+        15,
+        26,
+        20,
+        82
+      ]
+    ],
+    "per_class": {
+      "pinky": {
+        "precision": 0.4827586206896552,
+        "recall": 0.3835616438356164,
+        "f1": 0.42748091603053434,
+        "support": 146
+      },
+      "elle": {
+        "precision": 0.5116279069767442,
+        "recall": 0.4342105263157895,
+        "f1": 0.4697508896797153,
+        "support": 152
+      },
+      "yo": {
+        "precision": 0.4013605442176871,
+        "recall": 0.39072847682119205,
+        "f1": 0.3959731543624161,
+        "support": 151
+      },
+      "index": {
+        "precision": 0.4474885844748858,
+        "recall": 0.6621621621621622,
+        "f1": 0.5340599455040872,
+        "support": 148
+      },
+      "thumb": {
+        "precision": 0.6165413533834586,
+        "recall": 0.5578231292517006,
+        "f1": 0.5857142857142857,
+        "support": 147
+      }
+    },
+    "num_samples": 744,
+    "train_time_sec": 0.7260878999950364,
+    "latency_ms": {
+      "mean_ms": 0.13135564519763393
+    },
+    "modality": "semg",
+    "per_subject": {
+      "subject_18": {
+        "accuracy": 0.5607476635514018,
+        "macro_f1": 0.5544622655843527,
+        "num_samples": 214
+      },
+      "subject_19": {
+        "accuracy": 0.5568862275449101,
+        "macro_f1": 0.5309864460363906,
+        "num_samples": 167
+      },
+      "subject_20": {
+        "accuracy": 0.6052631578947368,
+        "macro_f1": 0.5771172161172162,
+        "num_samples": 152
+      },
+      "subject_21": {
+        "accuracy": 0.26540284360189575,
+        "macro_f1": 0.2186287076978321,
+        "num_samples": 211
+      }
+    }
+  },
+  "semg_td_svm": {
+    "accuracy": 0.47043010752688175,
+    "macro_precision": 0.47973410945867767,
+    "macro_recall": 0.4708751140586422,
+    "macro_f1": 0.47372359838921313,
+    "weighted_f1": 0.47291700049274904,
+    "confusion_matrix": [
+      [
+        65,
+        4,
+        27,
+        49,
+        1
+      ],
+      [
+        6,
+        64,
+        31,
+        20,
+        31
+      ],
+      [
+        20,
+        45,
+        69,
+        5,
+        12
+      ],
+      [
+        28,
+        25,
+        24,
+        62,
+        9
+      ],
+      [
+        3,
+        47,
+        1,
+        6,
+        90
+      ]
+    ],
+    "per_class": {
+      "pinky": {
+        "precision": 0.5327868852459017,
+        "recall": 0.4452054794520548,
+        "f1": 0.48507462686567165,
+        "support": 146
+      },
+      "elle": {
+        "precision": 0.34594594594594597,
+        "recall": 0.42105263157894735,
+        "f1": 0.3798219584569733,
+        "support": 152
+      },
+      "yo": {
+        "precision": 0.45394736842105265,
+        "recall": 0.45695364238410596,
+        "f1": 0.45544554455445546,
+        "support": 151
+      },
+      "index": {
+        "precision": 0.43661971830985913,
+        "recall": 0.4189189189189189,
+        "f1": 0.42758620689655175,
+        "support": 148
+      },
+      "thumb": {
+        "precision": 0.6293706293706294,
+        "recall": 0.6122448979591837,
+        "f1": 0.6206896551724138,
+        "support": 147
+      }
+    },
+    "num_samples": 744,
+    "train_time_sec": 1.1856851999182254,
+    "latency_ms": {
+      "mean_ms": 0.15043548398440884
+    },
+    "modality": "semg",
+    "per_subject": {
+      "subject_18": {
+        "accuracy": 0.5093457943925234,
+        "macro_f1": 0.49650554113028755,
+        "num_samples": 214
+      },
+      "subject_19": {
+        "accuracy": 0.5209580838323353,
+        "macro_f1": 0.4415990073629317,
+        "num_samples": 167
+      },
+      "subject_20": {
+        "accuracy": 0.5328947368421053,
+        "macro_f1": 0.5117089233930063,
+        "num_samples": 152
+      },
+      "subject_21": {
+        "accuracy": 0.3459715639810427,
+        "macro_f1": 0.2907402637761143,
+        "num_samples": 211
+      }
+    }
+  },
+  "semg_1dcnn": {
+    "accuracy": 0.5188172043010753,
+    "macro_precision": 0.5323950121111246,
+    "macro_recall": 0.5211192817363169,
+    "macro_f1": 0.5105823885792099,
+    "weighted_f1": 0.5091693954006814,
+    "confusion_matrix": [
+      [
+        99,
+        0,
+        7,
+        39,
+        1
+      ],
+      [
+        0,
+        54,
+        16,
+        22,
+        60
+      ],
+      [
+        32,
+        30,
+        49,
+        18,
+        22
+      ],
+      [
+        42,
+        12,
+        0,
+        86,
+        8
+      ],
+      [
+        2,
+        42,
+        0,
+        5,
+        98
+      ]
+    ],
+    "per_class": {
+      "pinky": {
+        "precision": 0.5657142857142857,
+        "recall": 0.678082191780822,
+        "f1": 0.616822429906542,
+        "support": 146
+      },
+      "elle": {
+        "precision": 0.391304347826087,
+        "recall": 0.35526315789473684,
+        "f1": 0.3724137931034483,
+        "support": 152
+      },
+      "yo": {
+        "precision": 0.6805555555555556,
+        "recall": 0.32450331125827814,
+        "f1": 0.43946188340807174,
+        "support": 151
+      },
+      "index": {
+        "precision": 0.5058823529411764,
+        "recall": 0.581081081081081,
+        "f1": 0.5408805031446541,
+        "support": 148
+      },
+      "thumb": {
+        "precision": 0.5185185185185185,
+        "recall": 0.6666666666666666,
+        "f1": 0.5833333333333334,
+        "support": 147
+      }
+    },
+    "num_samples": 744,
+    "params": {
+      "total_params": 54213,
+      "trainable_params": 54213
+    },
+    "per_subject": {
+      "subject_18": {
+        "accuracy": 0.5560747663551402,
+        "macro_f1": 0.5197939711867359,
+        "num_samples": 214
+      },
+      "subject_19": {
+        "accuracy": 0.5029940119760479,
+        "macro_f1": 0.3926827232373099,
+        "num_samples": 167
+      },
+      "subject_20": {
+        "accuracy": 0.6513157894736842,
+        "macro_f1": 0.6133918949147052,
+        "num_samples": 152
+      },
+      "subject_21": {
+        "accuracy": 0.3981042654028436,
+        "macro_f1": 0.30116189542941135,
+        "num_samples": 211
+      }
+    },
+    "latency_ms": {
+      "mean_ms": 1.013805994298309,
+      "std_ms": 0.13582842697665642,
+      "p95_ms": 1.278310024645179
+    },
+    "modality": "semg",
+    "best_epoch": 5,
+    "best_val_acc": 0.5879556259904913,
+    "best_val_f1": 0.5666876549901357,
+    "train_time_sec": 8.507334399968386,
+    "checkpoint_path": "C:\\ImperialDragon\\Projects\\Multimodal-Hand-Gesture-Recognition-Using-sEMG-and-Vision\\results\\checkpoints\\semg_1dcnn.pt"
+  },
+  "semg_cnn_lstm": {
+    "accuracy": 0.5483870967741935,
+    "macro_precision": 0.5646929995803228,
+    "macro_recall": 0.5507048258059302,
+    "macro_f1": 0.5433258185830806,
+    "weighted_f1": 0.5418593620612521,
+    "confusion_matrix": [
+      [
+        116,
+        1,
+        2,
+        27,
+        0
+      ],
+      [
+        2,
+        58,
+        47,
+        32,
+        13
+      ],
+      [
+        57,
+        16,
+        56,
+        15,
+        7
+      ],
+      [
+        45,
+        5,
+        2,
+        94,
+        2
+      ],
+      [
+        0,
+        22,
+        25,
+        16,
+        84
+      ]
+    ],
+    "per_class": {
+      "pinky": {
+        "precision": 0.5272727272727272,
+        "recall": 0.7945205479452054,
+        "f1": 0.6338797814207651,
+        "support": 146
+      },
+      "elle": {
+        "precision": 0.5686274509803921,
+        "recall": 0.3815789473684211,
+        "f1": 0.4566929133858268,
+        "support": 152
+      },
+      "yo": {
+        "precision": 0.42424242424242425,
+        "recall": 0.3708609271523179,
+        "f1": 0.3957597173144876,
+        "support": 151
+      },
+      "index": {
+        "precision": 0.5108695652173914,
+        "recall": 0.6351351351351351,
+        "f1": 0.5662650602409639,
+        "support": 148
+      },
+      "thumb": {
+        "precision": 0.7924528301886793,
+        "recall": 0.5714285714285714,
+        "f1": 0.6640316205533597,
+        "support": 147
+      }
+    },
+    "num_samples": 744,
+    "params": {
+      "total_params": 195269,
+      "trainable_params": 195269
+    },
+    "per_subject": {
+      "subject_18": {
+        "accuracy": 0.5420560747663551,
+        "macro_f1": 0.5090807742981657,
+        "num_samples": 214
+      },
+      "subject_19": {
+        "accuracy": 0.5688622754491018,
+        "macro_f1": 0.47030412641441277,
+        "num_samples": 167
+      },
+      "subject_20": {
+        "accuracy": 0.7171052631578947,
+        "macro_f1": 0.7133682889475027,
+        "num_samples": 152
+      },
+      "subject_21": {
+        "accuracy": 0.41706161137440756,
+        "macro_f1": 0.3693329428269187,
+        "num_samples": 211
+      }
+    },
+    "latency_ms": {
+      "mean_ms": 2.061716001480818,
+      "std_ms": 0.4001509501166113,
+      "p95_ms": 2.4950350110884756
+    },
+    "modality": "semg",
+    "best_epoch": 5,
+    "best_val_acc": 0.561014263074485,
+    "best_val_f1": 0.5443598531467339,
+    "train_time_sec": 8.388823400018737,
+    "checkpoint_path": "C:\\ImperialDragon\\Projects\\Multimodal-Hand-Gesture-Recognition-Using-sEMG-and-Vision\\results\\checkpoints\\semg_cnn_lstm.pt"
+  },
+  "vision_cnn": {
+    "accuracy": 0.9879032258064516,
+    "macro_precision": 0.9884190864323316,
+    "macro_recall": 0.987834058455193,
+    "macro_f1": 0.9879209210686,
+    "weighted_f1": 0.9879749733195272,
+    "confusion_matrix": [
+      [
+        141,
+        0,
+        1,
+        4,
+        0
+      ],
+      [
+        0,
+        150,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        150,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        148,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        146
+      ]
+    ],
+    "per_class": {
+      "pinky": {
+        "precision": 1.0,
+        "recall": 0.9657534246575342,
+        "f1": 0.9825783972125436,
+        "support": 146
+      },
+      "elle": {
+        "precision": 1.0,
+        "recall": 0.9868421052631579,
+        "f1": 0.9933774834437086,
+        "support": 152
+      },
+      "yo": {
+        "precision": 0.9933774834437086,
+        "recall": 0.9933774834437086,
+        "f1": 0.9933774834437086,
+        "support": 151
+      },
+      "index": {
+        "precision": 0.9487179487179487,
+        "recall": 1.0,
+        "f1": 0.9736842105263158,
+        "support": 148
+      },
+      "thumb": {
+        "precision": 1.0,
+        "recall": 0.9931972789115646,
+        "f1": 0.9965870307167235,
+        "support": 147
+      }
+    },
+    "num_samples": 744,
+    "params": {
+      "total_params": 421861,
+      "trainable_params": 421861
+    },
+    "per_subject": {
+      "subject_18": {
+        "accuracy": 0.9813084112149533,
+        "macro_f1": 0.9808862283349,
+        "num_samples": 214
+      },
+      "subject_19": {
+        "accuracy": 0.9700598802395209,
+        "macro_f1": 0.9708026846291334,
+        "num_samples": 167
+      },
+      "subject_20": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "num_samples": 152
+      },
+      "subject_21": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "num_samples": 211
+      }
+    },
+    "latency_ms": {
+      "mean_ms": 2.0900779985822737,
+      "std_ms": 0.47901155784775135,
+      "p95_ms": 2.799749973928555
+    },
+    "modality": "vision",
+    "best_epoch": 10,
+    "best_val_acc": 0.9286846275752774,
+    "best_val_f1": 0.9282023255905635,
+    "train_time_sec": 13.425324699957855,
+    "checkpoint_path": "C:\\ImperialDragon\\Projects\\Multimodal-Hand-Gesture-Recognition-Using-sEMG-and-Vision\\results\\checkpoints\\vision_cnn.pt"
+  },
+  "vision_resnet18": {
+    "accuracy": 0.9717741935483871,
+    "macro_precision": 0.9728238213399504,
+    "macro_recall": 0.9720038900848813,
+    "macro_f1": 0.9717490375592901,
+    "weighted_f1": 0.9717038159946437,
+    "confusion_matrix": [
+      [
+        143,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        2,
+        150,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        6,
+        137,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        147,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        146
+      ]
+    ],
+    "per_class": {
+      "pinky": {
+        "precision": 0.9225806451612903,
+        "recall": 0.9794520547945206,
+        "f1": 0.9501661129568106,
+        "support": 146
+      },
+      "elle": {
+        "precision": 0.9615384615384616,
+        "recall": 0.9868421052631579,
+        "f1": 0.974025974025974,
+        "support": 152
+      },
+      "yo": {
+        "precision": 1.0,
+        "recall": 0.9072847682119205,
+        "f1": 0.9513888888888888,
+        "support": 151
+      },
+      "index": {
+        "precision": 0.98,
+        "recall": 0.9932432432432432,
+        "f1": 0.9865771812080537,
+        "support": 148
+      },
+      "thumb": {
+        "precision": 1.0,
+        "recall": 0.9931972789115646,
+        "f1": 0.9965870307167235,
+        "support": 147
+      }
+    },
+    "num_samples": 744,
+    "params": {
+      "total_params": 11233989,
+      "trainable_params": 11233989
+    },
+    "per_subject": {
+      "subject_18": {
+        "accuracy": 0.9532710280373832,
+        "macro_f1": 0.9529974352610242,
+        "num_samples": 214
+      },
+      "subject_19": {
+        "accuracy": 0.9341317365269461,
+        "macro_f1": 0.933759140722388,
+        "num_samples": 167
+      },
+      "subject_20": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "num_samples": 152
+      },
+      "subject_21": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "num_samples": 211
+      }
+    },
+    "latency_ms": {
+      "mean_ms": 3.9942299970425665,
+      "std_ms": 0.2832900068000046,
+      "p95_ms": 4.413909965660423
+    },
+    "modality": "vision",
+    "best_epoch": 11,
+    "best_val_acc": 0.9286846275752774,
+    "best_val_f1": 0.9282827853474437,
+    "train_time_sec": 119.48899799992796,
+    "checkpoint_path": "C:\\ImperialDragon\\Projects\\Multimodal-Hand-Gesture-Recognition-Using-sEMG-and-Vision\\results\\checkpoints\\vision_resnet18.pt"
+  }
+}

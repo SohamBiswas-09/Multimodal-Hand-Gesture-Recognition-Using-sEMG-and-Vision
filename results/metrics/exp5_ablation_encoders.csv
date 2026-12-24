@@ -1,0 +1,13 @@
+variant,semg_encoder,vision_encoder,occlusion_severity,test_accuracy,test_macro_f1
+gated_fusion_occ_aug,semg_cnn_lstm,vision_cnn,0.0,0.907258064516129,0.9031208048797497
+gated_fusion_occ_aug,semg_cnn_lstm,vision_cnn,0.4,0.47043010752688175,0.46394453121891166
+gated_fusion_occ_aug,semg_cnn_lstm,vision_cnn,0.8,0.46102150537634407,0.45454730326704984
+gated_fusion_occ_aug,semg_cnn_lstm,vision_cnn,1.0,0.46102150537634407,0.4544345433157605
+ablation_1dcnn_viscnn_gated,semg_1dcnn,vision_cnn,0.0,0.9852150537634409,0.9851636191637503
+ablation_1dcnn_viscnn_gated,semg_1dcnn,vision_cnn,0.4,0.553763440860215,0.5510164294944155
+ablation_1dcnn_viscnn_gated,semg_1dcnn,vision_cnn,0.8,0.5349462365591398,0.5307411999692311
+ablation_1dcnn_viscnn_gated,semg_1dcnn,vision_cnn,1.0,0.5349462365591398,0.5296334942152728
+ablation_cnnlstm_resnet18_gated,semg_cnn_lstm,vision_resnet18,0.0,0.9865591397849462,0.9864704491093951
+ablation_cnnlstm_resnet18_gated,semg_cnn_lstm,vision_resnet18,0.4,0.543010752688172,0.5380468912010785
+ablation_cnnlstm_resnet18_gated,semg_cnn_lstm,vision_resnet18,0.8,0.4946236559139785,0.4912159359778171
+ablation_cnnlstm_resnet18_gated,semg_cnn_lstm,vision_resnet18,1.0,0.4905913978494624,0.48717485074795636

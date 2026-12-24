@@ -1,0 +1,33 @@
+name: CI — Unit Tests & Static Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU PyTorch and dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy pandas scipy scikit-learn opencv-python-headless matplotlib seaborn PyYAML tqdm streamlit pytest nbformat
+
+      - name: Syntax check all modules
+        run: |
+          python -m py_compile app/streamlit_app.py src/data/*.py src/models/*.py src/training/*.py src/experiments/*.py src/utils/*.py src/visualization/*.py
+
+      - name: Run unit tests (preprocessing, occlusion, and model architectures)
+        run: |
+          python -m pytest tests/test_preprocessing.py tests/test_models.py -v

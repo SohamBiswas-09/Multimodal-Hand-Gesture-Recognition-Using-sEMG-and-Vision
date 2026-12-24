@@ -1,0 +1,21 @@
+model,condition,test_accuracy,test_macro_f1
+Decision Fusion (a=0.5),both_clean,0.9905913978494624,0.9905531275213537
+Decision Fusion (a=0.5),vision_occluded_70,0.22446236559139784,0.1387247452388158
+Decision Fusion (a=0.5),vision_zeroed,0.5336021505376344,0.5207910207348181
+Decision Fusion (a=0.5),semg_zeroed,0.9865591397849462,0.9864791263308159
+Feature Fusion (Clean),both_clean,0.9865591397849462,0.9865368408514108
+Feature Fusion (Clean),vision_occluded_70,0.19489247311827956,0.07626996294437531
+Feature Fusion (Clean),vision_zeroed,0.34408602150537637,0.2850832705983919
+Feature Fusion (Clean),semg_zeroed,0.9717741935483871,0.9719151406475133
+Feature Fusion (Occ-Aug),both_clean,0.9663978494623656,0.9663977249856528
+Feature Fusion (Occ-Aug),vision_occluded_70,0.478494623655914,0.4792708157319293
+Feature Fusion (Occ-Aug),vision_zeroed,0.4543010752688172,0.434100943938818
+Feature Fusion (Occ-Aug),semg_zeroed,0.8266129032258065,0.8019954640437547
+Gated Fusion (Clean),both_clean,0.9879032258064516,0.9878920312869424
+Gated Fusion (Clean),vision_occluded_70,0.19623655913978494,0.13258988434793356
+Gated Fusion (Clean),vision_zeroed,0.3575268817204301,0.27744881329897086
+Gated Fusion (Clean),semg_zeroed,0.9852150537634409,0.9852201711066554
+Gated Fusion (Occ-Aug),both_clean,0.907258064516129,0.9031208048797497
+Gated Fusion (Occ-Aug),vision_occluded_70,0.4583333333333333,0.45149334258063173
+Gated Fusion (Occ-Aug),vision_zeroed,0.3709677419354839,0.33088894153043624
+Gated Fusion (Occ-Aug),semg_zeroed,0.956989247311828,0.9568624158334039

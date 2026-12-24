@@ -1,0 +1,77 @@
+# Global Configuration for Multimodal Hand Gesture Recognition (sEMG + Vision)
+project:
+  name: "Multimodal Hand Gesture Recognition Using sEMG and Vision Under Visual Occlusion"
+  seed: 42
+  device: "auto" # "auto", "cuda", or "cpu"
+
+paths:
+  raw_data_dir: "data/raw/ceolini2020"
+  ninapro_data_dir: "data/raw/ninapro_db5"
+  processed_data_dir: "data/processed"
+  results_dir: "results"
+  checkpoints_dir: "results/checkpoints"
+  figures_dir: "results/figures"
+  metrics_dir: "results/metrics"
+  logs_dir: "results/experiment_logs"
+
+dataset:
+  name: "ceolini2020_emg_aps"
+  zenodo_record_id: "3663616"
+  gestures:
+    - "pinky"
+    - "elle"
+    - "yo"
+    - "index"
+    - "thumb"
+  num_classes: 5
+  semg_channels: 8
+  semg_fs_hz: 200.0
+  # Subject-independent splits (strict zero subject overlap)
+  splits:
+    train_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    val_subjects: [15, 16, 17]
+    test_subjects: [18, 19, 20, 21]
+
+semg_preprocessing:
+  # Butterworth bandpass filter (Hz); Nyquist = 100 Hz at fs = 200 Hz
+  bandpass_low_hz: 5.0
+  bandpass_high_hz: 95.0
+  bandpass_order: 4
+  # Powerline notch filter (European 50 Hz mains for ETH Zurich / UZH recording)
+  notch_freq_hz: 50.0
+  notch_q: 30.0
+  # Sliding window segmentation (in samples at 200 Hz -> 200 samples = 1.0 s, stride 100 = 0.5 s)
+  window_size_samples: 200
+  window_stride_samples: 100
+  # Normalization fit strictly on training subjects only
+  normalize_per_channel: true
+  # Time-domain feature thresholds (on normalized or raw filtered signal)
+  zc_threshold: 0.01
+  ssc_threshold: 0.01
+
+vision_preprocessing:
+  image_size: 48
+  in_channels: 1
+  normalize_mean: [0.5]
+  normalize_std: [0.5]
+  augment_train: true
+
+occlusion:
+  levels: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  named_levels:
+    none: 0.0
+    mild: 0.2
+    moderate: 0.4
+    severe: 0.7
+    complete: 1.0
+  default_mode: "random_rect" # "random_rect", "partial_hand", "multi_rect", "complete"
+  fill_mode: "zero" # "zero", "noise", "mean"
+
+training:
+  batch_size: 64
+  epochs: 35
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 8
+  num_workers: 0
+  scheduler: "cosine"

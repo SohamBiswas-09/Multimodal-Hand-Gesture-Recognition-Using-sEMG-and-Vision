@@ -1,0 +1,31 @@
+# Experimental Suite Configuration (Experiments 1 through 5)
+experiments:
+  exp1_individual_modalities:
+    description: "Compare unimodal sEMG (TD-feature RF/SVM, 1D-CNN, CNN-LSTM) and Vision (Custom CNN, ResNet18) baselines."
+    semg_models: ["td_rf", "td_svm", "semg_1dcnn", "semg_cnn_lstm"]
+    vision_models: ["vision_cnn", "vision_resnet18"]
+
+  exp2_vision_occlusion:
+    description: "Evaluate Vision-only models under progressive visual occlusion (0% to 100%) across occlusion modes."
+    vision_models: ["vision_cnn", "vision_resnet18"]
+    occlusion_levels: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    occlusion_modes: ["random_rect", "partial_hand", "multi_rect"]
+
+  exp3_multimodal_fusion:
+    description: "Compare Vision-only, sEMG-only, Feature-Level Fusion, Decision-Level Fusion, and Gated Fusion on clean paired trials."
+    fusion_models: ["feature_fusion", "decision_fusion", "gated_fusion"]
+    decision_alphas: [0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0]
+
+  exp4_multimodal_under_occlusion:
+    description: "Evaluate Vision-only vs. sEMG-only vs. Multimodal Fusion models as visual occlusion increases from 0% to 100%."
+    occlusion_levels: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    occlusion_mode: "random_rect"
+    include_occlusion_trained_fusion: true
+
+  exp5_ablation_study:
+    description: "Ablate sEMG encoder (1D-CNN vs CNN-LSTM), Vision encoder (Custom CNN vs ResNet18), fusion strategy, fusion weights, and missing/zeroed modalities."
+    semg_encoders: ["semg_1dcnn", "semg_cnn_lstm"]
+    vision_encoders: ["vision_cnn", "vision_resnet18"]
+    fusion_types: ["feature_fusion", "decision_fusion", "gated_fusion"]
+    alpha_sweep: [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0]
+    modality_drop_tests: ["both_clean", "vision_zeroed", "semg_zeroed", "vision_occluded_70"]
