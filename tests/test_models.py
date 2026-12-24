@@ -73,3 +73,39 @@ def test_multimodal_fusion_models_forward_and_shapes(fusion_type: str):
         logits.sum().backward()
         grad_norms = [p.grad.norm().item() for p in model.parameters() if p.grad is not None]
         assert len(grad_norms) > 0
+
+
+def test_trimodal_gated_fusion_and_dvs_voxelizer():
+    import numpy as np
+    from src.data.dvs_loader import events_to_polarity_frame
+    from src.models.fusion_model import DVSEventCNN, TriModalGatedFusion
+
+    # Synthetic DVS event stream: (x, y, t, polarity)
+    rng = np.random.default_rng(0)
+    ev = np.column_stack(
+        [
+            rng.integers(0, 128, size=500),
+            rng.integers(0, 128, size=500),
+            np.sort(rng.uniform(0, 1, size=500)),
+            rng.integers(0, 2, size=500),
+        ]
+    )
+    frame = events_to_polarity_frame(ev, sensor_size=(128, 128), out_size=48)
+    assert frame.shape == (2, 48, 48)
+    assert 0.0 <= frame.min() and frame.max() <= 1.0
+
+    tri = TriModalGatedFusion(
+        semg_encoder=build_semg_model("semg_1dcnn", 8, 5),
+        vision_encoder=build_vision_model("vision_cnn", 1, 5),
+        dvs_encoder=DVSEventCNN(in_channels=2, num_classes=5),
+        num_classes=5,
+    )
+    logits, gates = tri.forward_with_gates(
+        torch.randn(4, 8, 200),
+        torch.randn(4, 1, 48, 48),
+        torch.randn(4, 2, 48, 48),
+    )
+    assert logits.shape == (4, 5)
+    assert gates.shape == (4, 3)
+    assert torch.allclose(gates.sum(dim=1), torch.ones(4), atol=1e-5)
+    logits.sum().backward()

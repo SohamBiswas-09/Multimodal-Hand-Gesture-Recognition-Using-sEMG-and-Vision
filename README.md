@@ -1,5 +1,10 @@
 # Multimodal Hand Gesture Recognition Using Surface Electromyography (sEMG) and Vision Under Visual Occlusion
 
+[![CI — Unit Tests & Static Checks](https://github.com/SohamBiswas-09/Multimodal-Hand-Gesture-Recognition-Using-sEMG-and-Vision/actions/workflows/ci.yml/badge.svg)](https://github.com/SohamBiswas-09/Multimodal-Hand-Gesture-Recognition-Using-sEMG-and-Vision/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg)](requirements.txt)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.6%2B-EE4C2C.svg)](requirements.txt)
+
 A reproducible, research-oriented deep learning framework investigating whether **Surface Electromyography (sEMG)** compensates for degraded or missing visual information during hand gesture recognition under partial and complete visual occlusion.
 
 ---
@@ -180,7 +185,36 @@ All experiments use fixed random seed (`42`), AdamW + CosineAnnealingLR, early s
 | 80% | 0.963 | 0.037 |
 | 100% | 0.931 | 0.069 |
 
-All generated figures are saved in `results/figures/` (including `exp1_individual_comparison.png`, `exp2_vision_occlusion_f1.png`, `exp3_multimodal_comparison.png`, `exp4_multimodal_occlusion_f1.png`, `exp4_adaptive_gate_weights.png`, and `exp5_alpha_sweep.png`).
+### Experiment 6: Subject-Adaptive Calibration (Held-Out Sessions 2 & 3 of Unseen Subjects S18–S21)
+Calibrating strictly on Session 1 of an unseen test subject and evaluating on held-out Sessions 2 & 3 (508 samples, zero session overlap):
+
+| Model / Protocol | 0% (Clean) | 20% Occ | 40% Occ | 60% Occ | 80% Occ | 100% Occ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `sEMG-Only (Zero-Shot)` | 0.5927 | 0.5927 | 0.5927 | 0.5927 | 0.5927 | 0.5927 |
+| `sEMG-Only (Unsupervised AdaBN)` | 0.3021 | 0.3021 | 0.3021 | 0.3021 | 0.3021 | 0.3021 |
+| `sEMG-Only (Session-1 Calibrated)` | **0.6883** | **0.6883** | **0.6883** | **0.6883** | **0.6883** | **0.6883** |
+| `Gated Fusion (Zero-Shot)` | **0.9920** | 0.6546 | 0.5648 | 0.5438 | 0.5478 | 0.5465 |
+| **`Gated Fusion (Session-1 Calibrated)`** | 0.9534 | **0.7437** | **0.7294** | **0.7253** | **0.7280** | **0.7276** |
+
+> Even under **100% complete visual occlusion**, Session-1 calibrated Multimodal Gated Fusion achieves **0.7276 Macro-F1** (+0.1811 over Zero-Shot Fusion and +0.6612 over Vision-Only).
+
+### Key Experimental Figures
+
+| Multimodal Occlusion Robustness (Exp 4) | Adaptive Modality Gating (Exp 4) |
+| :---: | :---: |
+| ![Multimodal Occlusion Macro-F1](results/figures/exp4_multimodal_occlusion_f1.png) | ![Adaptive Gate Weights](results/figures/exp4_adaptive_gate_weights.png) |
+
+| Subject-Adaptive Calibration Under Occlusion (Exp 6) | Individual Modality Comparison (Exp 1) |
+| :---: | :---: |
+| ![Subject Adaptation](results/figures/exp6_subject_adaptation.png) | ![Individual Comparison](results/figures/exp1_individual_comparison.png) |
+
+All 32 generated figures are stored in `results/figures/`.
+
+### Ready-to-Run Tri-Modal Architecture (sEMG + APS + DVS Event Camera)
+`DVSEventCNN`, `TriModalGatedFusion` (3-way learned gating `w_sEMG`, `w_APS`, `w_DVS`), and `events_to_polarity_frame` (`src/data/dvs_loader.py`) are implemented and unit-tested (`tests/test_models.py`). To run full tri-modal training on the 1.52 GB event stream from Zenodo `3663616`, download `relax21_raw_dvs.zip`:
+```bash
+python -m src.data.download_ceolini --output-dir data/raw/ceolini2020 --files relax21_raw_dvs.zip
+```
 
 ---
 

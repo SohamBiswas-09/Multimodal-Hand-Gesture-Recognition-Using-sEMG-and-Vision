@@ -140,6 +140,12 @@ def main() -> None:
         help="Download zip archives without extracting.",
     )
     parser.add_argument(
+        "--files",
+        nargs="+",
+        default=None,
+        help="Specific Zenodo archive filenames to download (defaults to raw_emg + cropped_aps).",
+    )
+    parser.add_argument(
         "--list-only",
         action="store_true",
         help="List all files and sizes in Zenodo record 3663616 without downloading.",
@@ -153,7 +159,7 @@ def main() -> None:
             print(f"  - {f['key']:40s} {f['size'] / (1024 * 1024):8.2f} MB  {f.get('checksum', '')}")
         return
 
-    download_and_extract(args.output_dir, extract=not args.no_extract)
+    download_and_extract(args.output_dir, target_files=args.files, extract=not args.no_extract)
 
 
 if __name__ == "__main__":

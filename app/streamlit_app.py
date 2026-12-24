@@ -357,12 +357,14 @@ def main() -> None:
             ("Experiment 5A: Decision Fusion Alpha Sweep", "exp5_ablation_alpha_sweep.csv"),
             ("Experiment 5B: Encoder Backbone Ablation", "exp5_ablation_encoders.csv"),
             ("Experiment 5C: Missing Modality Stress Test", "exp5_ablation_modality_drop.csv"),
+            ("Experiment 6A: Subject-Adaptive sEMG Calibration", "exp6_subject_adaptation_semg.csv"),
+            ("Experiment 6B: Subject-Adaptive Multimodal Occlusion", "exp6_subject_adaptation_multimodal.csv"),
         ]
 
         for heading, fname in csv_files:
             p = metrics_dir / fname
             if p.exists():
-                with st.expander(heading, expanded=(fname in ("exp1_individual_modalities.csv", "exp4_multimodal_occlusion.csv"))):
+                with st.expander(heading, expanded=(fname in ("exp1_individual_modalities.csv", "exp4_multimodal_occlusion.csv", "exp6_subject_adaptation_multimodal.csv"))):
                     st.dataframe(pd.read_csv(p), use_container_width=True)
 
         st.divider()
@@ -374,6 +376,7 @@ def main() -> None:
             "exp4_multimodal_occlusion_f1.png",
             "exp4_adaptive_gate_weights.png",
             "exp5_alpha_sweep.png",
+            "exp6_subject_adaptation.png",
         ]
         fcols = st.columns(2)
         shown = 0

@@ -174,3 +174,108 @@ def build_fusion_model(
     if key == "decision_fusion":
         return DecisionFusionModel(semg_enc, vis_enc, alpha=alpha)
     raise ValueError(f"Unknown fusion_type: {fusion_type}")
+
+
+class DVSEventCNN(nn.Module):
+    """Compact 2D CNN encoder for 2-channel (ON/OFF polarity) DVS event frames."""
+
+    def __init__(
+        self,
+        in_channels: int = 2,
+        num_classes: int = 5,
+        embedding_dim: int = 128,
+        dropout: float = 0.3,
+    ) -> None:
+        super().__init__()
+        self.embedding_dim = embedding_dim
+        self.encoder = nn.Sequential(
+            nn.Conv2d(in_channels, 32, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(32),
+            nn.ReLU(inplace=True),
+            nn.MaxPool2d(2),
+            nn.Conv2d(32, 64, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(64),
+            nn.ReLU(inplace=True),
+            nn.MaxPool2d(2),
+            nn.Conv2d(64, 128, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(128),
+            nn.ReLU(inplace=True),
+            nn.AdaptiveAvgPool2d((1, 1)),
+        )
+        self.proj = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(128, embedding_dim),
+            nn.ReLU(inplace=True),
+            nn.Dropout(dropout),
+        )
+        self.classifier = nn.Linear(embedding_dim, num_classes)
+
+    def extract_features(self, x: torch.Tensor) -> torch.Tensor:
+        return self.proj(self.encoder(x))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.classifier(self.extract_features(x))
+
+
+class TriModalGatedFusion(nn.Module):
+    """Tri-Modal Adaptive Gating Fusion combining sEMG + APS Vision + DVS Event Streams.
+
+    Learns 3 per-sample softmax modality gates (w_sEMG, w_APS, w_DVS) summing to 1.
+    """
+
+    def __init__(
+        self,
+        semg_encoder: nn.Module,
+        vision_encoder: nn.Module,
+        dvs_encoder: nn.Module,
+        num_classes: int = 5,
+        hidden_dim: int = 128,
+        dropout: float = 0.35,
+    ) -> None:
+        super().__init__()
+        self.semg_encoder = semg_encoder
+        self.vision_encoder = vision_encoder
+        self.dvs_encoder = dvs_encoder
+        fused_in = (
+            int(semg_encoder.embedding_dim)
+            + int(vision_encoder.embedding_dim)
+            + int(dvs_encoder.embedding_dim)
+        )
+        self.gate_net = nn.Sequential(
+            nn.Linear(fused_in, 64),
+            nn.ReLU(inplace=True),
+            nn.Linear(64, 3),
+        )
+        self.classifier = nn.Sequential(
+            nn.Linear(fused_in, hidden_dim),
+            nn.LayerNorm(hidden_dim),
+            nn.ReLU(inplace=True),
+            nn.Dropout(dropout),
+            nn.Linear(hidden_dim, num_classes),
+        )
+
+    def forward_with_gates(
+        self,
+        semg: torch.Tensor,
+        vision: torch.Tensor,
+        dvs: torch.Tensor,
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        f_emg = self.semg_encoder.extract_features(semg)
+        f_vis = self.vision_encoder.extract_features(vision)
+        f_dvs = self.dvs_encoder.extract_features(dvs)
+        concat = torch.cat([f_emg, f_vis, f_dvs], dim=1)
+        gates = torch.softmax(self.gate_net(concat), dim=1)  # (B, 3): [w_emg, w_vis, w_dvs]
+        weighted = torch.cat(
+            [f_emg * gates[:, 0:1], f_vis * gates[:, 1:2], f_dvs * gates[:, 2:3]],
+            dim=1,
+        )
+        return self.classifier(weighted), gates
+
+    def forward(
+        self,
+        semg: torch.Tensor,
+        vision: torch.Tensor,
+        dvs: torch.Tensor,
+    ) -> torch.Tensor:
+        logits, _ = self.forward_with_gates(semg, vision, dvs)
+        return logits

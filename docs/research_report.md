@@ -42,6 +42,11 @@ To avoid common methodological pitfalls in multimodal gesture recognition, four 
 - In joint occlusion-augmented gated fusion, the lighter `SEMG1DCNN` (54k params) generalizes better across unseen test subjects than `SEMGCNNLSTM` (195k params) at every occlusion level (0.9852 vs 0.9031 clean; 0.5296 vs 0.4544 at 100% occlusion).
 - In the missing-modality stress test (Experiment 5C), `Gated Fusion (Occ-Aug)` retains **0.9569 F1** when sEMG is completely zeroed (falling back cleanly to vision) while retaining **0.4515 F1** under 70% visual occlusion (vs. 0.0763–0.1387 for clean-trained fusion models).
 
+### Finding 6: Subject-Adaptive Session-1 Calibration Raises the Occlusion Floor to 72.8% (Experiment 6)
+- Calibrating strictly on Session 1 of unseen test subjects (S18–S21) and evaluating on held-out Sessions 2 & 3 (508 samples, zero session overlap):
+  - **sEMG-only** improves from **0.5927 → 0.6883 Macro-F1** (+0.0956 F1). Unsupervised AdaBN alone drops to 0.3021 F1 (negative result due to small single-session batch-stat shift).
+  - **Multimodal Gated Fusion** jumps from **0.5465 → 0.7276 Macro-F1 at 100% complete visual occlusion** (+0.1811 F1 over zero-shot fusion; +0.6612 F1 over vision-only) while preserving **0.9534 Macro-F1** on clean frames.
+
 ---
 
 ## 4. Conclusion & Future Directions
