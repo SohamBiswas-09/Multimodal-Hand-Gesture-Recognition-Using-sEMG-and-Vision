@@ -17,10 +17,11 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 
-# Model Checkpoints (large binary artifacts)
+# Model Checkpoints (large binary artifacts; compact demo_assets/ allowed for cloud deployment)
 results/checkpoints/*
 !results/checkpoints/.gitkeep
 *.pt
+!demo_assets/*.pt
 *.pth
 *.ckpt
 *.onnx

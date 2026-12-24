@@ -48,6 +48,7 @@ def load_assets() -> Dict[str, Any]:
     cfg = load_config("configs/config.yaml")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     ckpt_dir = resolve_path(cfg["paths"]["checkpoints_dir"])
+    demo_dir = resolve_path("demo_assets")
     cache_dir = resolve_path(cfg["paths"]["processed_data_dir"]) / "ceolini2020_cache"
     metrics_dir = resolve_path(cfg["paths"]["metrics_dir"])
     figures_dir = resolve_path(cfg["paths"]["figures_dir"])
@@ -57,6 +58,8 @@ def load_assets() -> Dict[str, Any]:
 
     def _try_load(key: str, builder_fn, ckpt_name: str) -> None:
         p = ckpt_dir / ckpt_name
+        if not p.exists():
+            p = demo_dir / ckpt_name
         if p.exists():
             m = builder_fn().to(device)
             state = torch.load(p, map_location=device, weights_only=True)
@@ -79,22 +82,35 @@ def load_assets() -> Dict[str, Any]:
 
     scaler: Optional[ChannelStandardScaler] = None
     scaler_path = cache_dir / "semg_scaler.json"
+    if not scaler_path.exists():
+        scaler_path = demo_dir / "semg_scaler.json"
     if scaler_path.exists():
         with scaler_path.open("r", encoding="utf-8") as f:
             scaler = ChannelStandardScaler.from_dict(json.load(f))
 
     test_data = None
     test_meta = None
-    if (cache_dir / "test.npz").exists() and (cache_dir / "metadata.json").exists():
-        npz = np.load(cache_dir / "test.npz")
+    test_npz_path = cache_dir / "test.npz"
+    if not test_npz_path.exists():
+        test_npz_path = demo_dir / "test.npz"
+
+    meta_full_path = cache_dir / "metadata.json"
+    meta_demo_path = demo_dir / "test_metadata.json"
+
+    if test_npz_path.exists() and (meta_full_path.exists() or meta_demo_path.exists()):
+        npz = np.load(test_npz_path)
         test_data = {
             "semg": npz["semg"],
             "images": npz["images"],
             "labels": npz["labels"],
             "subjects": npz["subjects"],
         }
-        with (cache_dir / "metadata.json").open("r", encoding="utf-8") as f:
-            test_meta = json.load(f)["samples"]["test"]
+        if meta_full_path.exists():
+            with meta_full_path.open("r", encoding="utf-8") as f:
+                test_meta = json.load(f)["samples"]["test"]
+        else:
+            with meta_demo_path.open("r", encoding="utf-8") as f:
+                test_meta = json.load(f)
 
     return {
         "cfg": cfg,

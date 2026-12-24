@@ -8,8 +8,8 @@ scikit-learn>=1.5.0
 torch>=2.3.0
 torchvision>=0.18.0
 
-# Computer Vision
-opencv-python>=4.10.0
+# Computer Vision (headless for Linux/cloud deployment compatibility)
+opencv-python-headless>=4.10.0
 Pillow>=10.3.0
 
 # Visualization
