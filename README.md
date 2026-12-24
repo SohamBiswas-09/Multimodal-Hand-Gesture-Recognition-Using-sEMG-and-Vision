@@ -1,6 +1,7 @@
 # Multimodal Hand Gesture Recognition Using Surface Electromyography (sEMG) and Vision Under Visual Occlusion
 
 [![CI — Unit Tests & Static Checks](https://github.com/SohamBiswas-09/Multimodal-Hand-Gesture-Recognition-Using-sEMG-and-Vision/actions/workflows/ci.yml/badge.svg)](https://github.com/SohamBiswas-09/Multimodal-Hand-Gesture-Recognition-Using-sEMG-and-Vision/actions/workflows/ci.yml)
+[![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://multimodal-hand-gesture-recognition-using-semg-and-vision-m3so.streamlit.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg)](requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.6%2B-EE4C2C.svg)](requirements.txt)
